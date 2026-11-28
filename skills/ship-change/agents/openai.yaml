@@ -1,6 +1,6 @@
 interface:
   display_name: 'Ship a Change'
   short_description: 'One workflow for repository changes'
-  default_prompt: 'Use $ship-change for this repository change. Give me the result and evidence for the requested delivery step.'
+  default_prompt: 'Use $ship-change for this repository change. If independent review is necessary, start a separate reviewer thread. Give me the result and evidence for the requested delivery step.'
 policy:
   allow_implicit_invocation: true
