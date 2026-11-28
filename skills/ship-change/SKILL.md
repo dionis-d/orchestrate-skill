@@ -51,7 +51,7 @@ Before you open a PR, complete independent review. This rule also applies to dra
 
 ### Independent review
 
-If the user requests a PR and the rules permit delegation, start an independent reviewer without a separate confirmation. Use the same approval for review of corrections.
+If the user tells you to open a PR and the rules let you use a reviewer, start the review. Use the existing approval for the independent reviewer and for review of corrections.
 
 If you get independent review, use this procedure. Use an independent person or agent who made no changes to the candidate. If you use an agent reviewer, use a new context. Give the reviewer the base revision, candidate revision, acceptance criteria, and applicable rules. Give the reviewer the available check records. If you used workers, include their check results. Give the reviewer the list of missing checks and results.
 
