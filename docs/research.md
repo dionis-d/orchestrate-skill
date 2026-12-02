@@ -13,7 +13,7 @@ Researched 2026-10-07. Sources below are primary project documentation, not thir
 
 ## Portability decisions
 
-`ship-change` covers delivery coordination, worker orchestration, focused testing, and final verification. It uses repository instructions and discovers commands and environments from project scripts, hooks, and CI.
+`wf` covers delivery coordination, worker orchestration, focused testing, and final verification. It uses repository instructions and discovers commands and environments from project scripts, hooks, and CI.
 
 One coordinator owns integration and the final checks. Each worker receives a task, a workspace, and an expected result. Independent review is necessary when project rules or risk call for it. Available client tools can supply workspace isolation and review.
 

@@ -4,7 +4,7 @@ import { available, sourceRoot, tree } from '../lib/manager.mjs';
 
 const problems = [];
 const names = await available();
-if (names.length !== 1 || names[0] !== 'ship-change') problems.push('Expected ship-change as the only bundled skill');
+if (names.length !== 1 || names[0] !== 'wf') problems.push('Expected wf as the only bundled skill');
 for (const name of names) {
   const root = resolve(sourceRoot, name);
   const files = await tree(root);

@@ -1,13 +1,13 @@
-# Ship a change
+# wf
 
-`ship-change` is an agent skill for implementing, reviewing, verifying, and delivering a repository change. It uses each repository's instructions, scripts, hooks, and CI.
+`wf` is an agent skill for implementing, reviewing, verifying, and delivering a repository change. It uses each repository's instructions, scripts, hooks, and CI.
 
 ## One-line installation
 
 Open a terminal in the target project and run:
 
 ```sh
-npx skills@latest add dionis-d/orchestrate-skill --skill ship-change
+npx skills@latest add dionis-d/orchestrate-skill --skill wf
 ```
 
 Select your agent at the prompts, then restart or refresh the agent. You do not need to clone the repository first. The [skills CLI](https://github.com/vercel-labs/skills) supports Codex, Claude Code, and OpenCode; use the local installer below for ZCode.
@@ -23,7 +23,7 @@ Requires Node.js 22 or newer and Git to clone the repository. Replace `../my-pro
 ```sh
 git clone https://github.com/dionis-d/orchestrate-skill.git workflow-skills
 cd workflow-skills
-node bin/workflow-skills.mjs add --project ../my-project --skill ship-change
+node bin/workflow-skills.mjs add --project ../my-project --skill wf
 ```
 
 Select the agents you want, review the destinations, then type `yes` to install. Restart or refresh your agent afterward.
@@ -34,13 +34,13 @@ Confirm installation:
 node bin/workflow-skills.mjs list --project ../my-project
 ```
 
-Clients that allow automatic skill activation may select `ship-change` for matching requests. To invoke it explicitly, ask:
+Clients that allow automatic skill activation may select `wf` for matching requests. To invoke it explicitly, ask:
 
 ```text
-Use ship-change to implement this fix and prepare a verified pull request.
+Use wf to implement this fix and prepare a verified pull request.
 ```
 
-For updates, removal, user-wide installation, and troubleshooting, read the [full usage guide](docs/guide.md). To use `ship-change` across BB projects, follow the [BB installation instructions](docs/guide.md#other-installation-options).
+For updates, removal, user-wide installation, and troubleshooting, read the [full usage guide](docs/guide.md). To use `wf` across BB projects, follow the [BB installation instructions](docs/guide.md#other-installation-options).
 
 Choose one installer for each installation. The [full guide](docs/guide.md#alternative-skills-cli) explains how the two managers differ.
 
@@ -48,7 +48,7 @@ Choose one installer for each installation. The [full guide](docs/guide.md#alter
 
 One coordinator manages the change on one branch. The coordinator can make the change without workers. If the coordinator uses workers, each worker gets one task with acceptance criteria.
 
-Before you open a pull request (PR), complete independent review. This rule also applies to draft PRs. After the applicable review and corrections, do the full set of necessary repository checks once on the last integrated revision. Do the [repository checks](skills/ship-change/SKILL.md#repository-checks) in the specified sequence. A request to "ship" gives approval to open one PR for the task or update its existing PR. If the user specifies a smaller scope, stay in that scope. See the [delivery workflow](docs/guide.md#delivery-workflow).
+Before you open a pull request (PR), complete independent review. This rule also applies to draft PRs. After the applicable review and corrections, do the full set of necessary repository checks once on the last integrated revision. Do the [repository checks](skills/wf/SKILL.md#repository-checks) in the specified sequence. A request to "ship" gives approval to open one PR for the task or update its existing PR. If the user specifies a smaller scope, stay in that scope. See the [delivery workflow](docs/guide.md#delivery-workflow).
 
 ## Contributing
 

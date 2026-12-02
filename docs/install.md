@@ -1,21 +1,21 @@
-# Install ship-change in a project
+# Install wf in a project
 
-This guide installs `ship-change` for Codex, Claude Code, ZCode, or OpenCode. It uses the target repository's existing delivery instructions.
+This guide installs `wf` for Codex, Claude Code, ZCode, or OpenCode. It uses the target repository's existing delivery instructions.
 
 ## Fastest option: one command
 
 For Codex, Claude Code, or OpenCode, open a terminal **in your target project's root** and run:
 
 ```sh
-npx skills@latest add dionis-d/orchestrate-skill --skill ship-change
+npx skills@latest add dionis-d/orchestrate-skill --skill wf
 ```
 
 Choose your agent at the prompts, then restart or refresh the agent. This command downloads the skill directly.
 
-To install `ship-change` for Codex without prompts:
+To install `wf` for Codex without prompts:
 
 ```sh
-npx --yes skills@latest add dionis-d/orchestrate-skill --skill ship-change --agent codex --yes
+npx --yes skills@latest add dionis-d/orchestrate-skill --skill wf --agent codex --yes
 ```
 
 Replace `codex` with `claude-code` or `opencode` to choose one of those agents. Manage these installations from the target project with `npx skills@latest list`, `npx skills@latest update`, and `npx skills@latest remove`. See the [skills CLI documentation](https://github.com/vercel-labs/skills) for all supported agents and options.
@@ -57,7 +57,7 @@ workspace/
 Run this command **from `workflow-skills`**:
 
 ```sh
-node bin/workflow-skills.mjs add --project "../my-project" --skill ship-change
+node bin/workflow-skills.mjs add --project "../my-project" --skill wf
 ```
 
 Replace `../my-project` with your project's actual relative or absolute path. Keep quotes around paths containing spaces. Verify that this path points to the intended project root before confirming installation.
@@ -85,19 +85,19 @@ node bin/workflow-skills.mjs list --project "../my-project"
 node bin/workflow-skills.mjs check --project "../my-project"
 ```
 
-Use the same target path as before. Each copy of `ship-change` should have status `current`. If the list is empty, confirm the target path and repeat installation. These commands verify copied files. The next step confirms that the agent can load the skill.
+Use the same target path as before. Each copy of `wf` should have status `current`. If the list is empty, confirm the target path and repeat installation. These commands verify copied files. The next step confirms that the agent can load the skill.
 
 ## 6. Open the project in your agent
 
-Restart or refresh the agent and open the target project. In ZCode, use **Settings → Skills → Refresh** and enable `ship-change`.
+Restart or refresh the agent and open the target project. In ZCode, use **Settings → Skills → Refresh** and enable `wf`.
 
-If the client allows automatic skill activation, it may choose `ship-change` for a matching request. To invoke it explicitly, select it from the agent's skills menu or ask:
+If the client allows automatic skill activation, it may choose `wf` for a matching request. To invoke it explicitly, select it from the agent's skills menu or ask:
 
 ```text
-Use ship-change to implement this fix and prepare a verified pull request.
+Use wf to implement this fix and prepare a verified pull request.
 ```
 
-Codex and ZCode support `$ship-change`; Claude Code uses `/ship-change`. In OpenCode, ask the agent to load the skill through its skill tool.
+Codex and ZCode support `$wf`; Claude Code uses `/wf`. In OpenCode, ask the agent to load the skill through its skill tool.
 
 Installation is complete when the agent can load the selected skill.
 
