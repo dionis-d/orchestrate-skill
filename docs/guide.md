@@ -179,10 +179,10 @@ Use `--global` consistently for checking, updating, and removing those copies. C
 **BB across projects.** From the skills clone, install into BB's default user skills directory:
 
 ```sh
-node bin/workflow-skills.mjs add --global --skills-dir .bb/skills --skill wf
+node bin/workflow-skills.mjs add --global --skills-dir .bb/skills --skill wf,setup-wf
 ```
 
-Start a new BB thread in any project and select `/wf`. If your BB data directory is customized, use `--project <BB-data-directory> --skills-dir skills` in place of `--global --skills-dir .bb/skills` and use that `--project` path to manage the copy.
+Start a new BB thread in the target project. Select `/setup-wf` to configure the project. Select `/wf` to use the delivery workflow. If your BB data directory is customized, use `--project <BB-data-directory> --skills-dir skills` in place of `--global --skills-dir .bb/skills` and use that `--project` path to manage the copy.
 
 **Another harness.** Choose its documented discovery directory:
 

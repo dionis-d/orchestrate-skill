@@ -7,7 +7,7 @@
 Open a terminal in the target project and run:
 
 ```sh
-npx skills@latest add dionis-d/orchestrate-skill --skill wf
+npx skills@latest add dionis-d/orchestrate-skill --skill wf setup-wf
 ```
 
 Select your agent at the prompts, then restart or refresh the agent. You do not need to clone the repository first. The [skills CLI](https://github.com/vercel-labs/skills) supports Codex, Claude Code, and OpenCode; use the local installer below for ZCode.
@@ -23,7 +23,7 @@ Requires Node.js 22 or newer and Git to clone the repository. Replace `../my-pro
 ```sh
 git clone https://github.com/dionis-d/orchestrate-skill.git workflow-skills
 cd workflow-skills
-node bin/workflow-skills.mjs add --project ../my-project --skill wf
+node bin/workflow-skills.mjs add --project ../my-project --skill wf,setup-wf
 ```
 
 Select the agents you want, review the destinations, then type `yes` to install. Restart or refresh your agent afterward.
@@ -34,7 +34,11 @@ Confirm installation:
 node bin/workflow-skills.mjs list --project ../my-project
 ```
 
-Clients that allow automatic skill activation may select `wf` for matching requests. To invoke it explicitly, ask:
+## Configure a project
+
+Open the target project in a new agent session. In BB or Claude Code, run `/setup-wf`. In Codex or ZCode, use `$setup-wf`. In OpenCode, ask the agent to load `setup-wf`.
+
+Setup adds a rule to the project instructions for repository changes and pull requests. If you run setup again, it keeps an equivalent rule. To use `wf` directly, ask:
 
 ```text
 Use wf to implement this fix and prepare a verified pull request.
