@@ -7,7 +7,7 @@ This guide installs `wf` for Codex, Claude Code, ZCode, or OpenCode. It uses the
 For Codex, Claude Code, or OpenCode, open a terminal **in your target project's root** and run:
 
 ```sh
-npx skills@latest add dionis-d/orchestrate-skill --skill wf
+npx skills@latest add dionis-d/orchestrate-skill --skill wf setup-wf
 ```
 
 Choose your agent at the prompts, then restart or refresh the agent. This command downloads the skill directly.
@@ -15,7 +15,7 @@ Choose your agent at the prompts, then restart or refresh the agent. This comman
 To install `wf` for Codex without prompts:
 
 ```sh
-npx --yes skills@latest add dionis-d/orchestrate-skill --skill wf --agent codex --yes
+npx --yes skills@latest add dionis-d/orchestrate-skill --skill wf setup-wf --agent codex --yes
 ```
 
 Replace `codex` with `claude-code` or `opencode` to choose one of those agents. Manage these installations from the target project with `npx skills@latest list`, `npx skills@latest update`, and `npx skills@latest remove`. See the [skills CLI documentation](https://github.com/vercel-labs/skills) for all supported agents and options.
@@ -57,7 +57,7 @@ workspace/
 Run this command **from `workflow-skills`**:
 
 ```sh
-node bin/workflow-skills.mjs add --project "../my-project" --skill wf
+node bin/workflow-skills.mjs add --project "../my-project" --skill wf,setup-wf
 ```
 
 Replace `../my-project` with your project's actual relative or absolute path. Keep quotes around paths containing spaces. Verify that this path points to the intended project root before confirming installation.
@@ -99,7 +99,7 @@ Use wf to implement this fix and prepare a verified pull request.
 
 Codex and ZCode support `$wf`; Claude Code uses `/wf`. In OpenCode, ask the agent to load the skill through its skill tool.
 
-Installation is complete when the agent can load the selected skill.
+To configure automatic use of `wf`, run the [project setup procedure](../README.md#configure-a-project).
 
 ## Other options
 

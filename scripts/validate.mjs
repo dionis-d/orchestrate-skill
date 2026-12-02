@@ -4,7 +4,7 @@ import { available, sourceRoot, tree } from '../lib/manager.mjs';
 
 const problems = [];
 const names = await available();
-if (names.length !== 1 || names[0] !== 'wf') problems.push('Expected wf as the only bundled skill');
+if (names.join(',') !== 'setup-wf,wf') problems.push('Expected the setup-wf and wf skills');
 for (const name of names) {
   const root = resolve(sourceRoot, name);
   const files = await tree(root);
@@ -19,7 +19,12 @@ for (const name of names) {
   if (fields.name !== name || name.length > 64) problems.push(`${name}: invalid name`);
   if (!fields.description || fields.description.length > 1024) problems.push(`${name}: invalid description`);
   if (fields.compatibility?.length > 500) problems.push(`${name}: compatibility exceeds 500 characters`);
-  if (Object.keys(fields).some(key => !['name', 'description', 'compatibility', 'license'].includes(key))) problems.push(`${name}: unsupported frontmatter in collection`);
+  const allowed = ['name', 'description', 'compatibility', 'license'];
+  if (name === 'setup-wf') {
+    allowed.push('disable-model-invocation');
+    if (fields['disable-model-invocation'] !== 'true') problems.push('Invoke setup-wf manually');
+  }
+  if (Object.keys(fields).some(key => !allowed.includes(key))) problems.push(`${name}: unsupported frontmatter in collection`);
   if (text.split('\n').length > 500) problems.push(`${name}: entrypoint exceeds 500 lines`);
   for (const [file, content] of Object.entries(files)) {
     if (!file.endsWith('.md')) continue;

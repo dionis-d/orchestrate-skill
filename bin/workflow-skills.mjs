@@ -7,7 +7,7 @@ import { agents, manage, inspect } from '../lib/manager.mjs';
 
 const help = `workflow-skills [add|list|check|update|remove] [options]
 
-With no command, opens an interactive menu. add/install installs wf.
+With no command, opens an interactive menu. By default, add/install installs wf and setup-wf.
   --project <path>     Target project (default: current directory)
   --global             Use your home directory
   --agent <a,b>        codex/openai, claude-code/claude, zcode, opencode

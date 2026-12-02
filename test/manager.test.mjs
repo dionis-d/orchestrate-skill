@@ -126,12 +126,15 @@ test('exclusive install guard refuses concurrent writes', async t => {
   assert.equal(await readFile(join(f.root, '.workflow-skills-installing'), 'utf8'), 'other process');
 });
 
-test('real CLI installs only wf across the selected harnesses', async t => {
+test('real CLI installs both skills for each selected agent', async t => {
   const f = await fixture(t);
   const cli = resolve('bin/workflow-skills.mjs');
   await exec(process.execPath, [cli, 'add', '--project', f.root, '--agent', 'codex,zcode', '--yes']);
   const rows = await inspect(f.root, sourceRoot);
-  assert.deepEqual(rows.map(row => row.name), ['wf', 'wf']);
+  assert.deepEqual(rows.map(row => row.directory).sort(), [
+    '.agents/skills/setup-wf', '.agents/skills/wf',
+    '.zcode/skills/setup-wf', '.zcode/skills/wf',
+  ]);
   assert.ok(rows.every(row => row.status === 'current'));
   await exec(process.execPath, [cli, 'check', '--project', f.root]);
 });

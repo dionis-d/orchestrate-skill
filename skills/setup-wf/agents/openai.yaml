@@ -1,0 +1,6 @@
+interface:
+  display_name: 'Set up wf'
+  short_description: 'Configure a project to use the wf skill'
+  default_prompt: 'Use $setup-wf to configure this project.'
+policy:
+  allow_implicit_invocation: false
