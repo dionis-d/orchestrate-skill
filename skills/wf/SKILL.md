@@ -1,9 +1,9 @@
 ---
-name: ship-change
+name: wf
 description: Use to implement and deliver a repository change. Use also to prepare a pull request with test results.
 ---
 
-# Ship a change
+# wf
 
 Use one delivery coordinator for integration, verification, and delivery. The active session can be the coordinator. It can make the change without workers. If a coordinator gives you a task, do that task. Return the result to the coordinator.
 

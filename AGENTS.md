@@ -1,6 +1,6 @@
 # English text
 
-Use ASD-STE100 Issue 9 for all new or changed English text that you write in this repository. Use the [writing reference](skills/ship-change/references/technical-english.md).
+Use ASD-STE100 Issue 9 for all new or changed English text that you write in this repository. Use the [writing reference](skills/wf/references/technical-english.md).
 
 Keep the specified language and templates. Keep identifiers, literals, commands, and quotations.
 

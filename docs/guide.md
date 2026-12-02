@@ -2,7 +2,7 @@
 
 For a first installation, follow the shorter [installation walkthrough](install.md). This page covers additional options and ongoing management.
 
-Install `ship-change` to use the delivery workflow in any supported repository.
+Install `wf` to use the delivery workflow in any supported repository.
 
 ## 1. Prepare the two folders
 
@@ -35,7 +35,7 @@ Use the actual target path instead of `../my-project`. Relative paths are resolv
 From the skills clone, run:
 
 ```sh
-node bin/workflow-skills.mjs add --project ../my-project --skill ship-change
+node bin/workflow-skills.mjs add --project ../my-project --skill wf
 ```
 
 The installer asks for:
@@ -54,8 +54,8 @@ node bin/workflow-skills.mjs add --project ../my-project --agent codex
 For automation, inspect a plan first, then apply it without prompting:
 
 ```sh
-node bin/workflow-skills.mjs add --project ../my-project --skill ship-change --agent codex --dry-run
-node bin/workflow-skills.mjs add --project ../my-project --skill ship-change --agent codex --yes
+node bin/workflow-skills.mjs add --project ../my-project --skill wf --agent codex --dry-run
+node bin/workflow-skills.mjs add --project ../my-project --skill wf --agent codex --yes
 ```
 
 Project installation is a good starting point when the skills should belong to one repository. To share them with teammates, review and commit the installed skill directories and this installer's lockfile. A user-wide installation is available under [other installation options](#other-installation-options).
@@ -73,16 +73,16 @@ Restart or refresh the agent, open the target project, and look for the installe
 
 | Agent | Project directory | Invocation |
 | --- | --- | --- |
-| Codex | `.agents/skills` | `$ship-change` |
-| Claude Code | `.claude/skills` | `/ship-change` |
-| ZCode | `.zcode/skills` | `$ship-change` |
-| OpenCode | `.agents/skills` | Ask the agent to load `ship-change` through its skill tool |
+| Codex | `.agents/skills` | `$wf` |
+| Claude Code | `.claude/skills` | `/wf` |
+| ZCode | `.zcode/skills` | `$wf` |
+| OpenCode | `.agents/skills` | Ask the agent to load `wf` through its skill tool |
 
 Codex and OpenCode share a single copy. OpenCode also reads Claude-compatible directories, so selecting both Codex and Claude can expose the same skill name through multiple sources. Select only OpenCode when installing for OpenCode alone.
 
-## 4. Use ship-change
+## 4. Use wf
 
-Clients that allow automatic skill activation may choose `ship-change` for matching delivery requests. To select it yourself, ask, “Use ship-change to implement this fix and prepare a verified pull request.”
+Clients that allow automatic skill activation may choose `wf` for matching delivery requests. To select it yourself, ask, “Use wf to implement this fix and prepare a verified pull request.”
 
 ### Delivery workflow
 
@@ -90,7 +90,7 @@ Use one coordinator for integration, verification, and delivery. The active sess
 
 If the coordinator uses workers, give each worker one task with acceptance criteria. If a task can start only after another task is complete, do the tasks in sequence. If tasks use a shared writable resource, do them in sequence. For other tasks that you give to workers, give each worker its own isolated writable workspace. Do these tasks at the same time. Integrate the changes on one branch. Each worker gives the coordinator the revision, focused checks, results, and missing evidence. If check records agree with the rules for the step, candidate, test scope, inputs, and environment, use them again.
 
-Before you open a pull request (PR), complete independent review. This rule also applies to draft PRs. If there is no PR and the repository rules or risk make independent review necessary, get independent review. In other cases without a PR, you can get independent review. If you get independent review, use the [review procedure](../skills/ship-change/SKILL.md#independent-review). Use a person or an agent who made no changes to the candidate. If you use an agent reviewer, use a new context. Give the reviewer the available check records. If you used workers, include their check results. Give the reviewer the list of missing checks and results.
+Before you open a pull request (PR), complete independent review. This rule also applies to draft PRs. If there is no PR and the repository rules or risk make independent review necessary, get independent review. In other cases without a PR, you can get independent review. If you get independent review, use the [review procedure](../skills/wf/SKILL.md#independent-review). Use a person or an agent who made no changes to the candidate. If you use an agent reviewer, use a new context. Give the reviewer the available check records. If you used workers, include their check results. Give the reviewer the list of missing checks and results.
 
 The reviewer examines the integrated diff and the effects of the changes on each other. The reviewer gives one report with all problems that you must correct. For each problem, the report gives the expected behavior and a check for the correction. If the report has no problems that you must correct, go to the repository checks. If possible, do a focused check before each correction. Make sure that the check shows the problem in the report. Correct the defects. Do each check again. Make sure that each check shows the expected behavior. Give the new candidate and check results to the reviewer. Ask the independent reviewer to examine the edits and their effects. If an earlier review result changes, include the related changes and behavior in the review scope. Get a new report. Apply the same clean-report or correction procedure to each new report.
 
@@ -102,13 +102,13 @@ If the revision or test inputs change, do these steps.
 2. If independent review applies, ask the independent reviewer to examine the changes again.
 3. Do the checks for those changes and the checks that the repository rules specify again.
 
-If a PR is necessary for a check, do the check after you open the PR. See [candidate checks](../skills/ship-change/references/verification.md) for clean commit checks and test resources.
+If a PR is necessary for a check, do the check after you open the PR. See [candidate checks](../skills/wf/references/verification.md) for clean commit checks and test resources.
 
-A request to "ship" gives approval to open one PR for the task or update its existing PR. If the user specifies a smaller scope, stay in that scope. If a step cannot start, use a safe alternative that the rules let you use. If there is no such alternative, continue other work in the approved scope. Before external operations, examine scripts and remote triggers for effects outside the approved scope. Get approval for effects outside that scope. Get approval for merge and deployment. Do the applicable [delivery steps](../skills/ship-change/SKILL.md#4-deliver-the-result). Give the user the revision, review result, check results, and missing evidence.
+A request to "ship" gives approval to open one PR for the task or update its existing PR. If the user specifies a smaller scope, stay in that scope. If a step cannot start, use a safe alternative that the rules let you use. If there is no such alternative, continue other work in the approved scope. Before external operations, examine scripts and remote triggers for effects outside the approved scope. Get approval for effects outside that scope. Get approval for merge and deployment. Do the applicable [delivery steps](../skills/wf/SKILL.md#4-deliver-the-result). Give the user the revision, review result, check results, and missing evidence.
 
-See [specialist selection](../skills/ship-change/references/specialist-routing.md).
+See [specialist selection](../skills/wf/references/specialist-routing.md).
 
-If the repository and user let you, use [ASD-STE100 Issue 9](../skills/ship-change/references/technical-english.md) for new or changed English technical text. Keep the specified templates, commands, names, and quotations.
+If the repository and user let you, use [ASD-STE100 Issue 9](../skills/wf/references/technical-english.md) for new or changed English technical text. Keep the specified templates, commands, names, and quotations.
 
 ## 5. Update or remove copies
 
@@ -122,22 +122,22 @@ node bin/workflow-skills.mjs list --project ../my-project
 If you installed an earlier version, remove the retired copies with the installer that added them. For the bundled installer, run this command with the retired names shown in `list`:
 
 ```sh
-node bin/workflow-skills.mjs remove --project ../my-project --skill orchestrate,development-testing,release-gate
+node bin/workflow-skills.mjs remove --project ../my-project --skill ship-change,orchestrate,development-testing,release-gate
 ```
 
-If a retired copy has local edits, the installer preserves it. You can still install or update `ship-change` by name. If you used `.workflow-skills.json`, move any preferences you want to keep into the repository's existing instructions.
+If a retired copy has local edits, the installer preserves it. You can still install or update `wf` by name. If you used `.workflow-skills.json`, move any preferences you want to keep into the repository's existing instructions.
 
-If `list` shows no managed copy of `ship-change`, install it in the same scope. For a project installation, use:
+If `list` shows no managed copy of `wf`, install it in the same scope. For a project installation, use:
 
 ```sh
-node bin/workflow-skills.mjs add --project ../my-project --skill ship-change
+node bin/workflow-skills.mjs add --project ../my-project --skill wf
 ```
 
-If `list` shows a managed copy of `ship-change`, use:
+If `list` shows a managed copy of `wf`, use:
 
 ```sh
-node bin/workflow-skills.mjs update --project ../my-project --skill ship-change --dry-run
-node bin/workflow-skills.mjs update --project ../my-project --skill ship-change
+node bin/workflow-skills.mjs update --project ../my-project --skill wf --dry-run
+node bin/workflow-skills.mjs update --project ../my-project --skill wf
 ```
 
 After installation or update, check the managed copies:
@@ -151,7 +151,7 @@ If the clone has local edits or diverged history, resolve those before pulling. 
 Remove one skill from its recorded destinations:
 
 ```sh
-node bin/workflow-skills.mjs remove --project ../my-project --skill ship-change
+node bin/workflow-skills.mjs remove --project ../my-project --skill wf
 ```
 
 Omit `--skill` to remove every copy managed by this installer in the chosen scope. Removal preserves unrelated skills and project configuration. Add `--yes` only when the intended removal is already explicit.
@@ -162,7 +162,7 @@ Omit `--skill` to remove every copy managed by this installer in the chosen scop
 
 ```sh
 npm install --global .
-workflow-skills add --project ../my-project --skill ship-change
+workflow-skills add --project ../my-project --skill wf
 ```
 
 This installs the CLI from source, not the skills themselves. It does not require an npm registry release. If the global prefix is not writable, use the direct `node` commands above or configure a writable npm prefix. After updating the clone, reinstall the CLI if your npm installation uses a separate copy.
@@ -170,7 +170,7 @@ This installs the CLI from source, not the skills themselves. It does not requir
 **User-wide skills.** To make skills available to your local projects:
 
 ```sh
-node bin/workflow-skills.mjs add --global --skill ship-change
+node bin/workflow-skills.mjs add --global --skill wf
 node bin/workflow-skills.mjs list --global
 ```
 
@@ -179,15 +179,15 @@ Use `--global` consistently for checking, updating, and removing those copies. C
 **BB across projects.** From the skills clone, install into BB's default user skills directory:
 
 ```sh
-node bin/workflow-skills.mjs add --global --skills-dir .bb/skills --skill ship-change
+node bin/workflow-skills.mjs add --global --skills-dir .bb/skills --skill wf
 ```
 
-Start a new BB thread in any project and select `/ship-change`. If your BB data directory is customized, use `--project <BB-data-directory> --skills-dir skills` in place of `--global --skills-dir .bb/skills` and use that `--project` path to manage the copy.
+Start a new BB thread in any project and select `/wf`. If your BB data directory is customized, use `--project <BB-data-directory> --skills-dir skills` in place of `--global --skills-dir .bb/skills` and use that `--project` path to manage the copy.
 
 **Another harness.** Choose its documented discovery directory:
 
 ```sh
-node bin/workflow-skills.mjs add --project ../my-project --skills-dir .other-agent/skills --skill ship-change
+node bin/workflow-skills.mjs add --project ../my-project --skills-dir .other-agent/skills --skill wf
 ```
 
 Use either `--agent` or `--skills-dir`. The destination must be inside the target project and must not overlap the source skills. Other harnesses must support standard skill folders or explicitly read the entrypoint; copying files alone cannot add a missing capability.
@@ -197,10 +197,10 @@ Use either `--agent` or `--skills-dir`. The destination must be inside the targe
 The [skills CLI](https://github.com/vercel-labs/skills) provides interactive installation from GitHub and local sources. From the target project:
 
 ```sh
-npx skills@latest add dionis-d/orchestrate-skill --skill ship-change
+npx skills@latest add dionis-d/orchestrate-skill --skill wf
 ```
 
-Choose agents and the offered installation method. For a local sibling clone, use `npx skills@latest add ../workflow-skills --skill ship-change`. For explicit ZCode support, use the bundled installer or ZCode's skill import feature; consult the CLI's current supported-agent list before selecting a harness.
+Choose agents and the offered installation method. For a local sibling clone, use `npx skills@latest add ../workflow-skills --skill wf`. For explicit ZCode support, use the bundled installer or ZCode's skill import feature; consult the CLI's current supported-agent list before selecting a harness.
 
 Manage this installation with the same CLI:
 

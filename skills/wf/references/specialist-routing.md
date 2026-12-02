@@ -9,7 +9,7 @@
 7. If you cannot use a mandatory procedure, record the missing evidence.
 8. Wait before a step that depends on that procedure.
 
-Use the capabilities that the client shows to select an optional skill. If no suitable skill is available, follow the phase steps in [Ship a change](../SKILL.md).
+Use the capabilities that the client shows to select an optional skill. If no suitable skill is available, follow the phase steps in [wf](../SKILL.md).
 
 | Phase | Capability | Example |
 | --- | --- | --- |

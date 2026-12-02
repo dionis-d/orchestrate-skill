@@ -126,50 +126,50 @@ test('exclusive install guard refuses concurrent writes', async t => {
   assert.equal(await readFile(join(f.root, '.workflow-skills-installing'), 'utf8'), 'other process');
 });
 
-test('real CLI installs only ship-change across the selected harnesses', async t => {
+test('real CLI installs only wf across the selected harnesses', async t => {
   const f = await fixture(t);
   const cli = resolve('bin/workflow-skills.mjs');
   await exec(process.execPath, [cli, 'add', '--project', f.root, '--agent', 'codex,zcode', '--yes']);
   const rows = await inspect(f.root, sourceRoot);
-  assert.deepEqual(rows.map(row => row.name), ['ship-change', 'ship-change']);
+  assert.deepEqual(rows.map(row => row.name), ['wf', 'wf']);
   assert.ok(rows.every(row => row.status === 'current'));
   await exec(process.execPath, [cli, 'check', '--project', f.root]);
 });
 
-test('real CLI upgrades an older ship-change installation with a retired managed skill', async t => {
+test('real CLI upgrades an older wf installation with a retired managed skill', async t => {
   const f = await fixture(t);
   const cli = resolve('bin/workflow-skills.mjs');
-  const entrypoint = 'ship-change/SKILL.md';
-  await mkdir(join(f.source, 'ship-change'));
-  await writeFile(join(f.source, entrypoint), 'Older ship-change');
+  const entrypoint = 'wf/SKILL.md';
+  await mkdir(join(f.source, 'wf'));
+  await writeFile(join(f.source, entrypoint), 'Older wf');
   await manage({ ...f, command: 'add', agentNames: ['codex'] });
   const before = await inspect(f.root);
   assert.deepEqual(before.map(row => [row.name, row.status]), [
     ['demo', 'source unavailable'],
-    ['ship-change', 'update available'],
+    ['wf', 'update available'],
   ]);
   await exec(process.execPath, [cli, 'remove', '--project', f.root, '--skill', 'demo', '--yes']);
-  await exec(process.execPath, [cli, 'update', '--project', f.root, '--skill', 'ship-change', '--yes']);
+  await exec(process.execPath, [cli, 'update', '--project', f.root, '--skill', 'wf', '--yes']);
   await assert.rejects(access(join(f.root, '.agents/skills/demo')));
   assert.deepEqual(await readFile(join(f.root, '.agents/skills', entrypoint)), await readFile(join(sourceRoot, entrypoint)));
   await exec(process.execPath, [cli, 'check', '--project', f.root]);
 });
 
-test('real CLI installs ship-change by itself into a BB skill directory', async t => {
+test('real CLI installs wf by itself into a BB skill directory', async t => {
   const f = await fixture(t);
   const cli = resolve('bin/workflow-skills.mjs');
-  await exec(process.execPath, [cli, 'add', '--project', f.root, '--skills-dir', '.bb/skills', '--skill', 'ship-change', '--yes']);
+  await exec(process.execPath, [cli, 'add', '--project', f.root, '--skills-dir', '.bb/skills', '--skill', 'wf', '--yes']);
   const rows = await inspect(f.root, sourceRoot);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].directory, '.bb/skills/ship-change');
+  assert.equal(rows[0].directory, '.bb/skills/wf');
   assert.equal(rows[0].status, 'current');
-  assert.deepEqual(await fs.readdir(join(f.root, '.bb/skills')), ['ship-change']);
+  assert.deepEqual(await fs.readdir(join(f.root, '.bb/skills')), ['wf']);
   const installed = join(f.root, rows[0].directory);
   const entrypoint = await readFile(join(installed, 'SKILL.md'), 'utf8');
   for (const filename of ['specialist-routing.md', 'technical-english.md', 'verification.md']) {
     const reference = `references/${filename}`;
     assert.ok(entrypoint.includes(`(${reference})`));
-    assert.deepEqual(await readFile(join(installed, reference)), await readFile(join(sourceRoot, 'ship-change', reference)));
+    assert.deepEqual(await readFile(join(installed, reference)), await readFile(join(sourceRoot, 'wf', reference)));
   }
 });
 
