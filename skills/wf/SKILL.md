@@ -5,7 +5,15 @@ description: Use to implement and deliver a repository change. Use also to prepa
 
 # wf
 
-Use one delivery coordinator for integration, verification, and delivery. The active session can be the coordinator. It can make the change without workers. If a coordinator gives you a task, do that task. Return the result to the coordinator.
+Use one delivery coordinator for integration, verification, and delivery. The active session can be the delivery coordinator. It can make the change without workers. If you receive a task from a coordinator, keep the role and scope it gives you.
+
+### Child threads
+
+Open child threads only if you are a coordinator. Give each child one role and one task with acceptance criteria. Use a worker for a single task. If part of the work needs several workers and one result, give that part to a child coordinator. A coordinator can have both workers and child coordinators.
+
+In BB, use `bb thread spawn` with `--parent-self` from the coordinator thread for each child. Make sure that the child's `parentThreadId` is the ID of that coordinator.
+
+If you must divide your assigned task as a worker, give your parent coordinator a report. Include the work you completed and the tasks that remain. Tell the coordinator why you need help with those tasks. As the parent coordinator, decide how to divide the work. Open the necessary child threads.
 
 ## 1. Set the scope
 
@@ -37,11 +45,11 @@ Before you do a check, use [candidate checks](references/verification.md).
 5. Make a small change that gives the necessary result.
 6. Do the focused checks after the change.
 
-If you use workers, give each worker one task with acceptance criteria. Give each worker the base revision, file scope, and focused checks. Give each worker the rules for checks and external effects.
+For implementation tasks, give each child the base revision, file scope, and focused checks. Give each child the rules for checks and external effects. For a review task, use the [independent review procedure](#independent-review).
 
 If a task can start only after another task is complete, do the tasks in sequence. If tasks use a shared writable resource, do them in sequence. For other tasks that you give to workers, give each worker its own isolated writable workspace. Do these tasks at the same time. Integrate all changes for the full task on one branch.
 
-Each worker gives the delivery coordinator the revision, focused checks, results, and missing evidence.
+As a worker, give your parent coordinator the revision, focused checks, results, and missing evidence. As a child coordinator, give your parent coordinator one report with these items for your full task.
 
 ## 3. Review and verify
 
@@ -53,7 +61,7 @@ Before you open a PR, complete independent review. This rule also applies to dra
 
 If the user tells you to open a PR and the rules let you use a reviewer, start the review. Use the existing approval for the independent reviewer and for review of corrections.
 
-If you get independent review, use this procedure. Use an independent person or agent who made no changes to the candidate. If you use an agent reviewer, use a new context. Give the reviewer the base revision, candidate revision, acceptance criteria, and applicable rules. Give the reviewer the available check records. If you used workers, include their check results. Give the reviewer the list of missing checks and results.
+If you get independent review, use this procedure. Use an independent person or agent who made no changes to the candidate. If you use an agent reviewer, use a new context. Give the reviewer the base revision, candidate revision, acceptance criteria, and applicable rules. Give the reviewer the available check records. Include applicable check results from workers and child coordinators. Give the reviewer the list of missing checks and results.
 
 1. Ask the reviewer to examine the integrated diff. Ask the reviewer to examine the effects of the changes on each other.
 2. Ask for one report with all problems that you must correct. For each problem, ask for the expected behavior and a check for the correction.

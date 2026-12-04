@@ -50,7 +50,7 @@ Choose one installer for each installation. The [full guide](docs/guide.md#alter
 
 ## How it works
 
-One coordinator manages the change on one branch. The coordinator can make the change without workers. If the coordinator uses workers, each worker gets one task with acceptance criteria.
+One delivery coordinator manages the change on one branch. It can do the work itself or give tasks to workers and child coordinators. Each child gives its result to its parent coordinator.
 
 Before you open a pull request (PR), complete independent review. This rule also applies to draft PRs. After the applicable review and corrections, do the full set of necessary repository checks once on the last integrated revision. Do the [repository checks](skills/wf/SKILL.md#repository-checks) in the specified sequence. A request to "ship" gives approval to open one PR for the task or update its existing PR. If the user specifies a smaller scope, stay in that scope. See the [delivery workflow](docs/guide.md#delivery-workflow).
 
