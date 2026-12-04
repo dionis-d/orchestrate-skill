@@ -5,7 +5,15 @@ description: Use to implement and deliver a repository change. Use also to prepa
 
 # wf
 
-Use one delivery coordinator for integration, verification, and delivery. The active session can be the coordinator. It can make the change without workers. If a coordinator gives you a task, do that task. Return the result to the coordinator.
+Use one delivery coordinator for integration, verification, and delivery. The active session can be the delivery coordinator. It can make the change without workers. If you receive a task from a coordinator, keep the role and scope it gives you.
+
+### Child threads
+
+Only a coordinator opens child threads. Give each child one role and one task with acceptance criteria. Use a worker for a single task. If part of the work needs several workers and one result, give that part to a child coordinator. A coordinator can have both workers and child coordinators.
+
+In BB, use `bb thread spawn` with `--parent-self` from the coordinator thread for each child. Make sure that the child's `parentThreadId` is the ID of that coordinator.
+
+If your task as a worker needs more workers, give your parent coordinator a report. Include the work you completed and the tasks that remain. Tell the coordinator why you need help with those tasks. The parent coordinator selects and opens the necessary child threads.
 
 ## 1. Set the scope
 
@@ -37,11 +45,11 @@ Before you do a check, use [candidate checks](references/verification.md).
 5. Make a small change that gives the necessary result.
 6. Do the focused checks after the change.
 
-If you use workers, give each worker one task with acceptance criteria. Give each worker the base revision, file scope, and focused checks. Give each worker the rules for checks and external effects.
+Give each child the base revision, file scope, and focused checks. Give each child the rules for checks and external effects.
 
 If a task can start only after another task is complete, do the tasks in sequence. If tasks use a shared writable resource, do them in sequence. For other tasks that you give to workers, give each worker its own isolated writable workspace. Do these tasks at the same time. Integrate all changes for the full task on one branch.
 
-Each worker gives the delivery coordinator the revision, focused checks, results, and missing evidence.
+Each worker gives its parent coordinator the revision, focused checks, results, and missing evidence. Each child coordinator gives its parent one report with these items for its full task.
 
 ## 3. Review and verify
 
