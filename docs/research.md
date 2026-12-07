@@ -15,7 +15,7 @@ Researched 2026-10-07. Sources below are primary project documentation, not thir
 
 `wf` covers delivery coordination, worker orchestration, focused testing, and final verification. It uses repository instructions and discovers commands and environments from project scripts, hooks, and CI.
 
-One coordinator owns integration and the final checks. Each worker receives a task, a workspace, and an expected result. Independent review is necessary when project rules or risk call for it. Available client tools can supply workspace isolation and review.
+One coordinator owns integration and the final checks. Each worker receives a task, a workspace, and an expected result. For PR delivery, the coordinator starts an independent reviewer agent. Available client tools can supply workspace isolation and review.
 
 The target repository determines which checks apply, when to run them, and what evidence is acceptable for each delivery step.
 

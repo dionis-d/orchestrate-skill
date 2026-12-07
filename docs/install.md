@@ -94,7 +94,7 @@ Restart or refresh the agent and open the target project. In ZCode, use **Settin
 If the client allows automatic skill activation, it may choose `wf` for a matching request. To invoke it explicitly, select it from the agent's skills menu or ask:
 
 ```text
-Use wf to implement this fix and prepare a verified pull request.
+Use wf to make this change.
 ```
 
 Codex and ZCode support `$wf`; Claude Code uses `/wf`. In OpenCode, ask the agent to load the skill through its skill tool.
