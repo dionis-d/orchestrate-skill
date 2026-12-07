@@ -55,11 +55,11 @@ As a worker, give your parent coordinator the revision, focused checks, results,
 
 Compare the integrated diff with the request and repository rules. Correct important defects from this check.
 
-Before you open a PR, complete independent review. This rule also applies to draft PRs. If there is no PR and the repository rules or risk make independent review necessary, get independent review. In other cases without a PR, you can get independent review.
+For PR delivery, start the independent code review after you open or update the PR. If the repository requires a review before publication, complete that review at the specified step. For work without a PR, get an independent review if the repository rules or risk require it.
 
 ### Independent review
 
-To start an independent review, start a reviewer agent in a new context. Select an agent that made no changes to the candidate. In BB, start a reviewer child thread with `bb thread spawn --parent-self`. Give the reviewer the base revision, candidate revision, acceptance criteria, and applicable rules. Give the reviewer the available check records. Include applicable check results from workers and child coordinators. Give the reviewer the list of missing checks and results.
+Start a reviewer agent in a new context. Select an agent that made no changes to the candidate. In BB, use `bb thread spawn --project <project-id> --parent-self --prompt-file <review-task-file>` to start the reviewer. Give the reviewer the base revision, candidate revision, acceptance criteria, and applicable rules. Give the reviewer the available check records. Include applicable check results from workers and child coordinators. Give the reviewer the list of missing checks and results.
 
 1. Ask the reviewer to examine the integrated diff. Ask the reviewer to examine the effects of the changes on each other.
 2. Ask for one report with all problems that you must correct. For each problem, ask for the expected behavior and a check for the correction.
@@ -77,7 +77,7 @@ Access control, possible data loss, and recovery problems can make independent r
 
 Before you do a check or give it to a worker, examine the check records. Examine worker results as part of these records. If the records agree with the rules for the step, candidate, test scope, inputs, and environment, use them again. If no check records apply, do the check at the step in the repository instructions.
 
-After the applicable review and corrections, do the full set of necessary repository checks once on the last integrated revision. Follow the sequence in the repository instructions. If you will open a PR, do the checks that the repository specifies for that step. If there is no specified step for a check without a PR, do it before PR creation.
+Follow the sequence in the repository instructions. Before you open a PR, do the checks for PR creation. If a check can run without a PR and has no specified step, do it before PR creation. After review and corrections, make sure that all necessary checks passed for the last integrated revision. Use applicable check records again.
 
 If the revision or test inputs change, do these steps.
 

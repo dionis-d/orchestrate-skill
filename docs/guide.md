@@ -94,7 +94,7 @@ By default, a repository change includes one pull request (PR) and an independen
 
 The reviewer examines the integrated diff and the effects of the changes on each other. The reviewer gives one report with all problems that you must correct. For each problem, the report gives the expected behavior and a check for the correction. If the report has no problems that you must correct, go to the repository checks. If possible, do a focused check before each correction. Make sure that the check shows the problem in the report. Correct the defects. Do each check again. Make sure that each check shows the expected behavior. Give the new candidate and check results to the reviewer. Ask the independent reviewer to examine the edits and their effects. If an earlier review result changes, include the related changes and behavior in the review scope. Get a new report. Apply the same clean-report or correction procedure to each new report.
 
-After the applicable review and corrections, do the full set of necessary repository checks once on the last integrated revision. Follow the sequence in the repository instructions. If you will open a PR, do the checks that the repository specifies for that step. If there is no specified step for a check without a PR, do it before PR creation.
+Do the checks for PR creation at the step the repository specifies. If the repository requires a review before publication, complete that review at the specified step. After review and corrections, make sure that all necessary checks passed for the last integrated revision. See the [repository checks](../skills/wf/SKILL.md#repository-checks).
 
 If the revision or test inputs change, do these steps.
 
