@@ -1,6 +1,6 @@
 ---
 name: wf
-description: Use to make a repository change, open a pull request, and get an independent code review.
+description: Use to deliver a repository change with tests, an independent code review, a pull request, CI checks, and a final independent review.
 ---
 
 # wf
@@ -51,11 +51,11 @@ If a task can start only after another task is complete, do the tasks in sequenc
 
 As a worker, give your parent coordinator the revision, focused checks, results, and missing evidence. As a child coordinator, give your parent coordinator one report with these items for your full task.
 
-## 3. Review and verify
+## 3. Test and review the change
 
 Compare the integrated diff with the request and repository rules. Correct important defects from this check.
 
-For PR delivery, start the independent code review after you open or update the PR. If the repository requires a review before publication, complete that review at the specified step. For work without a PR, get an independent review if the repository rules or risk require it.
+Before PR delivery, do the applicable [repository checks](#repository-checks) and tests on the integrated change. Give the results to an [independent reviewer agent](#independent-review). Get its report on the integrated diff. Correct each defect that the report identifies. Complete this review before you open or update the PR, including a draft PR. For work without a PR, get an independent review if the repository rules or risk require it.
 
 ### Independent review
 
@@ -63,11 +63,12 @@ Start a reviewer agent in a new context. Select an agent that made no changes to
 
 1. Ask the reviewer to examine the integrated diff. Ask the reviewer to examine the effects of the changes on each other.
 2. Ask for one report with all problems that you must correct. For each problem, ask for the expected behavior and a check for the correction.
-3. If the report has no problems that you must correct, go to the repository checks.
+3. If the report has no problems that you must correct, record the reviewed revision and the result. Continue to the next delivery step.
 4. If possible, do a focused check before each correction. Make sure that the check shows the problem in the report.
 5. Correct the defects.
 6. Do each check from step 4 again. Make sure that each check shows the expected behavior.
-7. For a review of an open PR, push the corrections to the same PR after the applicable checks. Give the new candidate and check results to the independent reviewer. Ask the independent reviewer to examine only the edits since the last review and their effects. If an earlier review result changes, include the related changes and behavior in the review scope. Go to step 2.
+7. For a correction from the final review, push the tested correction to the same PR. Complete the [CI checks](#ci-checks) for the new PR head before you continue the review.
+8. Give the new candidate and check results to the independent reviewer. Ask the independent reviewer to examine only the edits since the last review and their effects. If an earlier review result changes, include the related changes and behavior in the review scope. Go to step 2.
 
 If independent review is necessary and unavailable, record the missing evidence. Wait before any step that requires that review.
 
@@ -79,11 +80,7 @@ Before you do a check or give it to a worker, examine the check records. Examine
 
 Follow the sequence in the repository instructions. Before you open a PR, do the checks for PR creation. If a check can run without a PR and has no specified step, do it before PR creation. After review and corrections, make sure that all necessary checks passed for the last integrated revision. Use applicable check records again.
 
-If the revision or test inputs change, do these steps.
-
-1. If the revision changes, compare the edits with the request and repository rules.
-2. If independent review applies, ask the independent reviewer to examine the changes again.
-3. Do the checks for those changes and the checks that the repository rules specify again.
+If the revision changes, compare the edits with the request and repository rules. If the revision or test inputs change, do the applicable checks again. If a review applies, give the reviewer the new revision and results.
 
 If a PR is necessary for a check, do the check after you open the PR.
 
@@ -102,9 +99,17 @@ Do each operation after all applicable reviews, checks, and approvals for that o
    1. If the PR creation rules let you use a draft PR for checks or review, select the draft option.
    2. After the applicable reviews and checks, open the PR.
 7. If the task already has an open PR, update that PR within the approved scope.
-8. After you open or update the PR, start an [independent review](#independent-review) of the published changes. Give the reviewer the PR URL and its current base and head revisions. Wait for the report.
-9. Before a readiness update, merge, or release, compare the records for the candidate with the rules for that step.
-10. Before you merge or deploy, get approval for that operation.
-11. If only an operator can do a step, give that person the result and the remaining steps.
+8. After you open or update the PR, complete the [CI checks](#ci-checks) for its current head.
+9. Start the [final independent review](#independent-review) of the full PR diff. Give the reviewer the PR URL, base and head revisions, first review report, and CI results. Wait for the final report.
+10. Before a readiness update, merge, or release, compare the records for the candidate with the rules for that step.
+11. Before you merge or deploy, get approval for that operation.
+12. If only an operator can do a step, give that person the result and the remaining steps.
 
-For PR delivery, make sure that the current PR head is the revision the reviewer examined. Give the user the PR URL. For all tasks, give the user the revision, review result, check results, and missing evidence. If you cannot complete a necessary step, tell the user which step remains and why.
+For PR delivery, make sure that the CI results and final review apply to the current PR head. If the head changed, go back to step 8 for the new head. Give the user the PR URL and both review results. For all tasks, give the user the revision, applicable review results, check results, and missing evidence. If you cannot complete a necessary step, tell the user which step remains and why.
+
+### CI checks
+
+1. Find the CI checks that apply to this PR. If none apply, record that result and continue to the final review.
+2. Wait for all applicable checks to complete for the current PR head. If an expected check does not start, find the cause.
+3. If a check fails, examine its log. Correct defects within the task scope. Test each correction before you push it to the same PR. For a temporary CI failure, run the affected check again.
+4. After a push or a new CI run, go back to step 1. When all applicable checks pass, continue to the final review. If you cannot complete a necessary check, report the cause and the affected revision.

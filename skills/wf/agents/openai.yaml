@@ -1,6 +1,6 @@
 interface:
   display_name: 'wf'
   short_description: 'One workflow for repository changes'
-  default_prompt: 'Use $wf for this repository change. Open or update the pull request. Start an independent reviewer agent to examine its changes. Give me the link and the results.'
+  default_prompt: 'Use $wf for this repository change. Test the change. Get an independent code review before you open or update the pull request. Wait for CI. Correct failures. After CI passes, get a final independent review.'
 policy:
   allow_implicit_invocation: true
