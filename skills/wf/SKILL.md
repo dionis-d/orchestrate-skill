@@ -92,4 +92,9 @@ Do each operation after all applicable reviews, checks, and approvals for that o
 4. If the rules specify a test on a clean commit, do the [clean commit checks](references/verification.md#checks-for-a-clean-commit) at the specified step.
 5. Before you open a PR, complete the checks and reviews that the repository specifies for PR creation.
 6. Open a PR for the feature branch and target branch, or update the existing PR. Follow the repository rules for draft PRs.
-7. When the PR is open or updated, finish with one report. Include the PR URL, revision, pre-PR check results, review result, and any missing evidence.
+7. If the user requested work after publication, complete those steps first. For requested CI monitoring, follow [PR checks](#pr-checks).
+8. Give one final report when the last requested step finishes. Include the PR URL, revision, check results, review result, and any missing evidence.
+
+### PR checks
+
+When the user requests CI monitoring, wait for the applicable checks on the current PR head. Use a completion notification or a blocking command when available. If a check fails, inspect its failure log. Test and push any correction within scope. Verify the checks for the new head.

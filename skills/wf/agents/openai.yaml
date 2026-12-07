@@ -1,6 +1,6 @@
 interface:
   display_name: 'wf'
   short_description: 'One workflow for repository changes'
-  default_prompt: 'Use $wf for this repository change. Test the change. Get an independent code review before you open or update the pull request. Finish with one report when you open or update the pull request.'
+  default_prompt: 'Use $wf for this repository change. Test the change. Get an independent code review before you open or update the pull request. By default, finish with one report at publication.'
 policy:
   allow_implicit_invocation: true

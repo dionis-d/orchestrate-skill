@@ -95,7 +95,7 @@ By default, delivery ends when you open or update one pull request (PR). Follow 
 1. Make the change. Do the applicable [repository checks](../skills/wf/SKILL.md#repository-checks) and tests.
 2. Start an independent reviewer agent to examine the integrated diff and test results. Complete the [review procedure](../skills/wf/SKILL.md#independent-review) before publication.
 3. Open one PR for the change or update the open PR.
-4. Give the user one final report with the PR URL, revision, and pre-PR check and review results.
+4. If the user requested work after publication, complete that work. Give one final report with the PR URL, revision, check results, and review result.
 
 Follow the [delivery steps](../skills/wf/SKILL.md#4-deliver-the-result). Monitor PR checks, merge, or deploy only if the user requests that work.
 
