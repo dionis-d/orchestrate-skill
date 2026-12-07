@@ -82,7 +82,7 @@ Codex and OpenCode share a single copy. OpenCode also reads Claude-compatible di
 
 ## 4. Use wf
 
-Clients that allow automatic skill activation may choose `wf` for matching delivery requests. To select it yourself, ask, “Use wf to implement this fix and prepare a verified pull request.”
+If your agent supports automatic skill selection, it can select `wf` for a repository change. To select the skill yourself, ask the agent to use `wf` for the change.
 
 ### Delivery workflow
 
@@ -90,7 +90,7 @@ Use one coordinator for integration, verification, and delivery. The active sess
 
 If you give work to a worker or a child coordinator, use the [child thread procedure](../skills/wf/SKILL.md#child-threads). If a task can start only after another task is complete, do the tasks in sequence. If tasks use a shared writable resource, do them in sequence. For other tasks that you give to workers, give each worker its own isolated writable workspace. Do these tasks at the same time. Integrate the changes on one branch. If check records agree with the rules for the step, candidate, test scope, inputs, and environment, use them again.
 
-Before you open a pull request (PR), complete independent review. This rule also applies to draft PRs. If there is no PR and the repository rules or risk make independent review necessary, get independent review. In other cases without a PR, you can get independent review. If you get independent review, use the [review procedure](../skills/wf/SKILL.md#independent-review). Use a person or an agent who made no changes to the candidate. If you use an agent reviewer, use a new context. Give the reviewer the available check records. Include applicable check results from workers and child coordinators. Give the reviewer the list of missing checks and results.
+By default, a repository change includes one pull request (PR) and an independent code review. If the user specifies a smaller scope, stay in that scope. For each independent review, start a reviewer agent in a new context. Select an agent that made no changes to the candidate. Follow the [review procedure](../skills/wf/SKILL.md#independent-review).
 
 The reviewer examines the integrated diff and the effects of the changes on each other. The reviewer gives one report with all problems that you must correct. For each problem, the report gives the expected behavior and a check for the correction. If the report has no problems that you must correct, go to the repository checks. If possible, do a focused check before each correction. Make sure that the check shows the problem in the report. Correct the defects. Do each check again. Make sure that each check shows the expected behavior. Give the new candidate and check results to the reviewer. Ask the independent reviewer to examine the edits and their effects. If an earlier review result changes, include the related changes and behavior in the review scope. Get a new report. Apply the same clean-report or correction procedure to each new report.
 
@@ -104,7 +104,7 @@ If the revision or test inputs change, do these steps.
 
 If a PR is necessary for a check, do the check after you open the PR. See [candidate checks](../skills/wf/references/verification.md) for clean commit checks and test resources.
 
-A request to "ship" gives approval to open one PR for the task or update its existing PR. If the user specifies a smaller scope, stay in that scope. If a step cannot start, use a safe alternative that the rules let you use. If there is no such alternative, continue other work in the approved scope. Before external operations, examine scripts and remote triggers for effects outside the approved scope. Get approval for effects outside that scope. Get approval for merge and deployment. Do the applicable [delivery steps](../skills/wf/SKILL.md#4-deliver-the-result). Give the user the revision, review result, check results, and missing evidence.
+Open one PR for the change or update the open PR. After you open or update the PR, start an independent reviewer agent to examine its diff. If corrections are necessary, push them to the same PR after the applicable checks. Get the review result for the new PR head. Give the user the PR URL, the revision, the review result, and the check results. Get approval for merge and deployment. Follow the [delivery steps](../skills/wf/SKILL.md#4-deliver-the-result).
 
 See [specialist selection](../skills/wf/references/specialist-routing.md).
 

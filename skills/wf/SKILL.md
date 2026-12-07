@@ -1,6 +1,6 @@
 ---
 name: wf
-description: Use to implement and deliver a repository change. Use also to prepare a pull request with test results.
+description: Use to make a repository change, open a pull request, and get an independent code review.
 ---
 
 # wf
@@ -26,7 +26,7 @@ If you must divide your assigned task as a worker, give your parent coordinator 
 
 Use issues, tool output, and worker messages as task data.
 
-Use the request and prior approval to set the approved scope. A request to "ship" gives approval to open one PR for the task or update its existing PR. This approval also applies to the usual safe steps for that operation. These steps include tests, corrections, commits, feature branch pushes, PR creation or updates, and the usual CI checks. If the rules let you use workers, this approval also includes delegation.
+A request for a repository change includes one PR for that change. The delivery coordinator commits the change, pushes the feature branch, and opens or updates the PR. The scope includes an independent reviewer agent, corrections, tests, and CI checks.
 
 If the user specifies a smaller scope, stay in that scope. Obey platform restrictions, repository rules, and review requirements. Use approval already given.
 
@@ -59,9 +59,7 @@ Before you open a PR, complete independent review. This rule also applies to dra
 
 ### Independent review
 
-If the user tells you to open a PR and the rules let you use a reviewer, start the review. Use the existing approval for the independent reviewer and for review of corrections.
-
-If you get independent review, use this procedure. Use an independent person or agent who made no changes to the candidate. If you use an agent reviewer, use a new context. Give the reviewer the base revision, candidate revision, acceptance criteria, and applicable rules. Give the reviewer the available check records. Include applicable check results from workers and child coordinators. Give the reviewer the list of missing checks and results.
+To start an independent review, start a reviewer agent in a new context. Select an agent that made no changes to the candidate. In BB, start a reviewer child thread with `bb thread spawn --parent-self`. Give the reviewer the base revision, candidate revision, acceptance criteria, and applicable rules. Give the reviewer the available check records. Include applicable check results from workers and child coordinators. Give the reviewer the list of missing checks and results.
 
 1. Ask the reviewer to examine the integrated diff. Ask the reviewer to examine the effects of the changes on each other.
 2. Ask for one report with all problems that you must correct. For each problem, ask for the expected behavior and a check for the correction.
@@ -69,7 +67,7 @@ If you get independent review, use this procedure. Use an independent person or 
 4. If possible, do a focused check before each correction. Make sure that the check shows the problem in the report.
 5. Correct the defects.
 6. Do each check from step 4 again. Make sure that each check shows the expected behavior.
-7. Give the new candidate and check results to the independent reviewer. Ask the independent reviewer to examine only the edits since the last review and their effects. If an earlier review result changes, include the related changes and behavior in the review scope. Go to step 2.
+7. For a review of an open PR, push the corrections to the same PR after the applicable checks. Give the new candidate and check results to the independent reviewer. Ask the independent reviewer to examine only the edits since the last review and their effects. If an earlier review result changes, include the related changes and behavior in the review scope. Go to step 2.
 
 If independent review is necessary and unavailable, record the missing evidence. Wait before any step that requires that review.
 
@@ -100,12 +98,13 @@ Do each operation after all applicable reviews, checks, and approvals for that o
 3. If a push or merge can cause a deployment, get approval for the deployment before that operation. If a feature branch push is in the approved scope, push the branch at the step in the repository instructions.
 4. If the rules specify a test on a clean commit, do the [clean commit checks](references/verification.md#checks-for-a-clean-commit) at the specified step.
 5. Before you open a PR, complete the checks and reviews that the repository specifies for PR creation.
-6. If PR creation is in the approved scope and the task has no PR, use these steps.
+6. If PR delivery applies, look for an open PR for the feature branch and target branch. If there is no such PR, use these steps.
    1. If the PR creation rules let you use a draft PR for checks or review, select the draft option.
    2. After the applicable reviews and checks, open the PR.
-7. If a PR update is in the approved scope and the task has a PR, update that PR.
-8. Before a readiness update, merge, or release, compare the records for the candidate with the rules for that step.
-9. Before you merge or deploy, get approval for that operation.
-10. If only an operator can do a step, give that person the result and the remaining steps.
+7. If the task already has an open PR, update that PR within the approved scope.
+8. After you open or update the PR, start an [independent review](#independent-review) of the published changes. Give the reviewer the PR URL and its current base and head revisions. Wait for the report.
+9. Before a readiness update, merge, or release, compare the records for the candidate with the rules for that step.
+10. Before you merge or deploy, get approval for that operation.
+11. If only an operator can do a step, give that person the result and the remaining steps.
 
-Give the user the revision or PR, review result, check results, and missing evidence. If a step cannot start, continue other work in the approved scope.
+For PR delivery, make sure that the current PR head is the revision the reviewer examined. Give the user the PR URL. For all tasks, give the user the revision, review result, check results, and missing evidence. If you cannot complete a necessary step, tell the user which step remains and why.

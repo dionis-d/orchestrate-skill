@@ -15,7 +15,7 @@ disable-model-invocation: true
 ```markdown
 ## Agent skills
 
-When the user asks you to change repository files or prepare a pull request, use the `wf` skill.
+When the user asks for a repository change or a pull request, use the `wf` skill through delivery.
 Follow the project instructions and the user's approved scope.
 ```
 

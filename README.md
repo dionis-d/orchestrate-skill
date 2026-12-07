@@ -41,7 +41,7 @@ Open the target project in a new agent session. In BB or Claude Code, run `/setu
 Setup adds a rule to the project instructions for repository changes and pull requests. If you run setup again, it keeps an equivalent rule. To use `wf` directly, ask:
 
 ```text
-Use wf to implement this fix and prepare a verified pull request.
+Use wf to make this change.
 ```
 
 For updates, removal, user-wide installation, and troubleshooting, read the [full usage guide](docs/guide.md). To use `wf` across BB projects, follow the [BB installation instructions](docs/guide.md#other-installation-options).
@@ -52,7 +52,7 @@ Choose one installer for each installation. The [full guide](docs/guide.md#alter
 
 One delivery coordinator manages the change on one branch. It can do the work itself or give tasks to workers and child coordinators. Each child gives its result to its parent coordinator.
 
-Before you open a pull request (PR), complete independent review. This rule also applies to draft PRs. After the applicable review and corrections, do the full set of necessary repository checks once on the last integrated revision. Do the [repository checks](skills/wf/SKILL.md#repository-checks) in the specified sequence. A request to "ship" gives approval to open one PR for the task or update its existing PR. If the user specifies a smaller scope, stay in that scope. See the [delivery workflow](docs/guide.md#delivery-workflow).
+By default, the coordinator opens one pull request (PR) for the change or updates the open PR. After publication, it starts an independent reviewer agent to examine the PR changes. It gives you the PR URL and the review and check results. If you specify a smaller scope, the coordinator stays in that scope. See the [delivery workflow](docs/guide.md#delivery-workflow).
 
 ## Contributing
 
