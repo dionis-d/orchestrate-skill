@@ -90,15 +90,14 @@ Use one coordinator for integration, verification, and delivery. The active sess
 
 If you give work to a worker or a child coordinator, use the [child thread procedure](../skills/wf/SKILL.md#child-threads). If a task can start only after another task is complete, do the tasks in sequence. If tasks use a shared writable resource, do them in sequence. For other tasks that you give to workers, give each worker its own isolated writable workspace. Do these tasks at the same time. Integrate the changes on one branch. If check records agree with the rules for the step, candidate, test scope, inputs, and environment, use them again.
 
-By default, a repository change includes one pull request (PR) and two independent reviews. If the user specifies a smaller scope, stay in that scope.
+By default, delivery ends when you open or update one pull request (PR). Follow the scope that the user specifies.
 
 1. Make the change. Do the applicable [repository checks](../skills/wf/SKILL.md#repository-checks) and tests.
 2. Start an independent reviewer agent to examine the integrated diff and test results. Complete the [review procedure](../skills/wf/SKILL.md#independent-review) before publication.
 3. Open one PR for the change or update the open PR.
-4. Wait for the [CI checks](../skills/wf/SKILL.md#ci-checks) for the PR head. If a check fails, find the cause. Test any necessary correction before you push it to the same PR. Wait for CI again.
-5. After the applicable CI checks pass, start an independent reviewer agent to examine the full PR diff and CI results. If the final review finds a defect, correct it. Test the correction. Push it to the same PR. Do the CI checks again before you get a review of the correction.
+4. If the user requested work after publication, complete that work. Give one final report with the PR URL, revision, check results, and review result.
 
-Give the user the PR URL, the final revision, both review results, and the check results. Get approval for merge and deployment. Follow the [delivery steps](../skills/wf/SKILL.md#4-deliver-the-result).
+Follow the [delivery steps](../skills/wf/SKILL.md#4-deliver-the-result). Monitor PR checks, merge, or deploy only if the user requests that work.
 
 See [specialist selection](../skills/wf/references/specialist-routing.md).
 

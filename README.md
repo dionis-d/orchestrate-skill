@@ -52,7 +52,7 @@ Choose one installer for each installation. The [full guide](docs/guide.md#alter
 
 One delivery coordinator manages the change on one branch. It can do the work itself or give tasks to workers and child coordinators. Each child gives its result to its parent coordinator.
 
-The coordinator tests the change and gets an independent code review. It then opens one pull request (PR) or updates the open PR. It waits for CI and corrects failures. After CI passes, an independent reviewer agent examines the final PR diff. The coordinator gives you the PR URL and the review and check results. If you specify a smaller scope, the coordinator stays in that scope. See the [delivery workflow](docs/guide.md#delivery-workflow).
+The coordinator tests the change and gets an independent code review. It then opens one pull request (PR) or updates the open PR. By default, you get one final report at publication with the PR URL and the pre-PR review and check results. If you request additional work, the coordinator reports after that work finishes. See the [delivery workflow](docs/guide.md#delivery-workflow).
 
 ## Contributing
 
