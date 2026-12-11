@@ -31,7 +31,7 @@ If the user specifies a smaller scope, stay in that scope. Obey platform restric
 
 If a step cannot start, use a safe alternative that the rules let you use. If there is no such alternative, continue other work in the approved scope. If only the user can give a necessary decision or approval, ask for that decision or approval.
 
-If a project procedure or skill can help with a phase, use [specialist selection](references/specialist-routing.md). For new or changed English technical text, use [ASD-STE100](references/technical-english.md) if the output rules let you.
+Before each phase, [search the available skills](references/specialist-routing.md) for the work in that phase. If you assign the work to a child, tell the child which skill to use. The agent that does the work must invoke the applicable skill. For new or changed English technical text, use [ASD-STE100](references/technical-english.md) if the output rules let you.
 
 ## 2. Make the change
 
