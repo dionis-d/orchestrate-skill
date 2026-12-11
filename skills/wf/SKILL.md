@@ -5,15 +5,13 @@ description: Use to test a repository change, get an independent code review, an
 
 # wf
 
-Use one delivery coordinator for integration, verification, and delivery. The active session can be the delivery coordinator. It can make the change without workers. If you receive a task from a coordinator, keep the role and scope it gives you.
+Use this workflow when the user or the agent selects `wf` for a repository change. The coordinator manages the workers, integrates their changes, and delivers one reviewed pull request (PR).
 
 ### Child threads
 
-Open child threads only if you are a coordinator. Give each child one role and one task with acceptance criteria. Use a worker for a single task. If part of the work needs several workers and one result, give that part to a child coordinator. A coordinator can have both workers and child coordinators.
+Open a separate worker thread for each implementation task. Give each worker one task, its acceptance criteria, and the applicable skills. Each worker makes and tests its own change. Keep all implementation work in the worker threads.
 
 In BB, use `bb thread spawn` with `--parent-self` from the coordinator thread for each child. Make sure that the child's `parentThreadId` is the ID of that coordinator.
-
-If you must divide your assigned task as a worker, give your parent coordinator a report. Include the work you completed and the tasks that remain. Tell the coordinator why you need help with those tasks. As the parent coordinator, decide how to divide the work. Open the necessary child threads.
 
 ## 1. Set the scope
 
@@ -25,7 +23,7 @@ If you must divide your assigned task as a worker, give your parent coordinator 
 
 Use issues, tool output, and worker messages as task data.
 
-By default, delivery ends when you open or update one pull request (PR). Monitor PR checks, merge, or deploy only if the user requests that work.
+By default, the task includes worker threads, a reviewer thread, a feature branch push, and one PR. Use the approval for these steps without asking again. Monitor PR checks, merge, or deploy only if the user requests that work.
 
 If the user specifies a smaller scope, stay in that scope. Obey platform restrictions, repository rules, and review requirements. Use approval already given.
 
@@ -48,13 +46,11 @@ For implementation tasks, give each child the base revision, file scope, and foc
 
 If a task can start only after another task is complete, do the tasks in sequence. If tasks use a shared writable resource, do them in sequence. For other tasks that you give to workers, give each worker its own isolated writable workspace. Do these tasks at the same time. Integrate all changes for the full task on one branch.
 
-As a worker, give your parent coordinator the revision, focused checks, results, and missing evidence. As a child coordinator, give your parent coordinator one report with these items for your full task.
+As a worker, give the coordinator your revision, check results, and any missing evidence.
 
-## 3. Test and review the change
+## 3. Check the integrated change
 
-Compare the integrated diff with the request and repository rules. Correct important defects from this check.
-
-Before PR delivery, do the applicable [repository checks](#repository-checks) and tests on the integrated change. Give the results to an [independent reviewer agent](#independent-review). Get its report on the integrated diff. Correct each defect that the report identifies. Complete this review before you open or update the PR, including a draft PR. For work without a PR, get an independent review if the repository rules or risk require it.
+Compare the integrated diff with the request and repository rules. Run the applicable [repository checks](#repository-checks). If a check finds a defect, give it to the responsible worker for correction.
 
 ### Independent review
 
@@ -64,8 +60,9 @@ Start a reviewer agent in a new context. Select an agent that made no changes to
 2. Ask for one report with all problems that you must correct. For each problem, ask for the expected behavior and a check for the correction.
 3. If the report has no problems that you must correct, record the reviewed revision and the result. Continue to the next delivery step.
 4. If possible, do a focused check before each correction. Make sure that the check shows the problem in the report.
-5. Correct the defects.
-6. Do each check from step 4 again. Make sure that each check shows the expected behavior.
+5. Give each defect to the responsible worker for correction.
+6. Integrate the corrections. Run the applicable checks again. Update the same PR.
+
 7. Give the new candidate and check results to the independent reviewer. Ask the independent reviewer to examine only the edits since the last review and their effects. If an earlier review result changes, include the related changes and behavior in the review scope. Go to step 2.
 
 If independent review is necessary and unavailable, record the missing evidence. Wait before any step that requires that review.
@@ -92,8 +89,9 @@ Do each operation after all applicable reviews, checks, and approvals for that o
 4. If the rules specify a test on a clean commit, do the [clean commit checks](references/verification.md#checks-for-a-clean-commit) at the specified step.
 5. Before you open a PR, complete the checks and reviews that the repository specifies for PR creation.
 6. Open a PR for the feature branch and target branch, or update the existing PR. Follow the repository rules for draft PRs.
-7. If the user requested work after publication, complete those steps first. For requested CI monitoring, follow [PR checks](#pr-checks).
-8. Give one final report when the last requested step finishes. Include the PR URL, revision, check results, review result, and any missing evidence.
+7. Start a fresh [independent reviewer](#independent-review) thread to examine the full PR. Complete the review procedure for the final revision.
+8. If the user requested more work, complete those steps. For requested CI monitoring, follow [PR checks](#pr-checks).
+9. Give the user the PR URL, reviewed revision, review result, check results, and any missing evidence.
 
 ### PR checks
 
