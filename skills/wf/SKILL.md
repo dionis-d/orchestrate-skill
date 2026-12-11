@@ -5,13 +5,15 @@ description: Use to test a repository change, get an independent code review, an
 
 # wf
 
-Use this workflow when the user or the agent selects `wf` for a repository change. The coordinator manages the workers, integrates their changes, and delivers one reviewed pull request (PR).
+Use this workflow when the user or the agent selects `wf` for a repository change. The top-level coordinator integrates the changes. Only this coordinator opens or updates the pull request (PR) for the full task.
 
 ### Child threads
 
-Open a separate worker thread for each implementation task. Give each worker one task, its acceptance criteria, and the applicable skills. Each worker makes and tests its own change. Keep all implementation work in the worker threads.
+Keep the role that your parent assigns to you. If necessary, any child thread can give a subtask to its own child thread. Return your results to your immediate parent.
 
-In BB, use `bb thread spawn` with `--parent-self` from the coordinator thread for each child. Make sure that the child's `parentThreadId` is the ID of that coordinator.
+For each implementation task, start a separate worker as a direct child of the thread that assigns the task. Give the worker its acceptance criteria and the applicable skills. Only workers make and test implementation changes.
+
+In BB, use `bb thread spawn` with `--parent-self` for each child at every level. Make sure that the child's `parentThreadId` is the ID of the thread that assigned the task.
 
 ## 1. Set the scope
 
@@ -33,6 +35,8 @@ If a project procedure or skill can help with a phase, use [specialist selection
 
 ## 2. Make the change
 
+### Workers only
+
 Before you do a check, use [candidate checks](references/verification.md).
 
 1. Make sure that you have the correct workspace and branch.
@@ -42,11 +46,17 @@ Before you do a check, use [candidate checks](references/verification.md).
 5. Make a small change that gives the necessary result.
 6. Do the focused checks after the change.
 
+Give your immediate parent your revision, check results, and any missing evidence.
+
+### Threads that assign tasks
+
 For implementation tasks, give each child the base revision, file scope, and focused checks. Give each child the rules for checks and external effects. For a review task, use the [independent review procedure](#independent-review).
 
-If a task can start only after another task is complete, do the tasks in sequence. If tasks use a shared writable resource, do them in sequence. For other tasks that you give to workers, give each worker its own isolated writable workspace. Do these tasks at the same time. Integrate all changes for the full task on one branch.
+If a task can start only after another task is complete, do the tasks in sequence. If tasks use a shared writable resource, do them in sequence. For other tasks that you give to workers, give each worker its own isolated writable workspace. Do these tasks at the same time.
 
-As a worker, give the coordinator your revision, check results, and any missing evidence.
+### Top-level coordinator
+
+Integrate all changes for the full task on one branch.
 
 ## 3. Check the integrated change
 
@@ -54,7 +64,7 @@ Compare the integrated diff with the request and repository rules. Run the appli
 
 ### Independent review
 
-Start a reviewer agent in a new context. Select an agent that made no changes to the candidate. In BB, use `bb thread spawn --project <project-id> --parent-self --prompt-file <review-task-file>` to start the reviewer. Give the reviewer the base revision, candidate revision, acceptance criteria, and applicable rules. Give the reviewer the available check records. Include applicable check results from workers and child coordinators. Give the reviewer the list of missing checks and results.
+Start a reviewer agent in a new context. Select an agent that made no changes to the candidate. In BB, use `bb thread spawn --project <project-id> --parent-self --prompt-file <review-task-file>` to start the reviewer. Give the reviewer the base revision, candidate revision, acceptance criteria, and applicable rules. Give the reviewer the available check records. Include applicable check results from child threads. Give the reviewer the list of missing checks and results.
 
 1. Ask the reviewer to examine the integrated diff. Ask the reviewer to examine the effects of the changes on each other.
 2. Ask for one report with all problems that you must correct. For each problem, ask for the expected behavior and a check for the correction.

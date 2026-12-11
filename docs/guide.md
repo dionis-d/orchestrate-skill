@@ -87,8 +87,9 @@ If your agent supports automatic skill selection, it can select `wf` for a repos
 ### Delivery workflow
 
 1. Give each implementation task to a separate [worker thread](../skills/wf/SKILL.md#child-threads). Each worker uses the applicable skills.
-2. Integrate the changes on one branch. Run the applicable [repository checks](../skills/wf/SKILL.md#repository-checks).
-3. Open or update one PR for the combined changes.
+   Any child can give a subtask to its own child thread. Return results to the immediate parent.
+2. As the top-level coordinator, integrate the changes on one branch. Run the applicable [repository checks](../skills/wf/SKILL.md#repository-checks).
+3. As the top-level coordinator, open or update one PR for the combined changes.
 4. Start a fresh reviewer thread. Follow the [review procedure](../skills/wf/SKILL.md#independent-review) for the final PR revision.
 5. Give the user the PR URL, revision, check results, and review result.
 

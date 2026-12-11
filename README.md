@@ -50,7 +50,7 @@ Choose one installer for each installation. The [full guide](docs/guide.md#alter
 
 ## How it works
 
-The coordinator gives each implementation task to a separate worker thread. Each worker uses the applicable skills. The coordinator combines the changes in one pull request (PR). A fresh reviewer thread examines the PR. After the checks and review pass, the coordinator gives you the PR link. See the [delivery workflow](docs/guide.md#delivery-workflow).
+Each thread gives implementation tasks to its own child workers. Each worker uses the applicable skills. The top-level coordinator combines the changes in one pull request (PR). A fresh reviewer thread examines the PR. After the checks and review pass, the coordinator gives you the PR link. See the [delivery workflow](docs/guide.md#delivery-workflow).
 
 ## Contributing
 
