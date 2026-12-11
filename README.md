@@ -50,9 +50,7 @@ Choose one installer for each installation. The [full guide](docs/guide.md#alter
 
 ## How it works
 
-One delivery coordinator manages the change on one branch. It can do the work itself or give tasks to workers and child coordinators. Each child gives its result to its parent coordinator.
-
-The coordinator tests the change and gets an independent code review. It then opens one pull request (PR) or updates the open PR. By default, you get one final report at publication with the PR URL and the pre-PR review and check results. If you request additional work, the coordinator reports after that work finishes. See the [delivery workflow](docs/guide.md#delivery-workflow).
+Each thread gives implementation tasks to its own child workers. Each worker uses the applicable skills. The top-level coordinator combines the changes in one pull request (PR). A fresh reviewer thread examines the PR. After the checks and review pass, the coordinator gives you the PR link. See the [delivery workflow](docs/guide.md#delivery-workflow).
 
 ## Contributing
 

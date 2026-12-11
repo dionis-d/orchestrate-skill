@@ -86,16 +86,12 @@ If your agent supports automatic skill selection, it can select `wf` for a repos
 
 ### Delivery workflow
 
-Use one coordinator for integration, verification, and delivery. The active session can make the change without workers. Use the request and repository instructions to find the base revision, acceptance criteria, checks, and approved delivery steps.
-
-If you give work to a worker or a child coordinator, use the [child thread procedure](../skills/wf/SKILL.md#child-threads). If a task can start only after another task is complete, do the tasks in sequence. If tasks use a shared writable resource, do them in sequence. For other tasks that you give to workers, give each worker its own isolated writable workspace. Do these tasks at the same time. Integrate the changes on one branch. If check records agree with the rules for the step, candidate, test scope, inputs, and environment, use them again.
-
-By default, delivery ends when you open or update one pull request (PR). Follow the scope that the user specifies.
-
-1. Make the change. Do the applicable [repository checks](../skills/wf/SKILL.md#repository-checks) and tests.
-2. Start an independent reviewer agent to examine the integrated diff and test results. Complete the [review procedure](../skills/wf/SKILL.md#independent-review) before publication.
-3. Open one PR for the change or update the open PR.
-4. If the user requested work after publication, complete that work. Give one final report with the PR URL, revision, check results, and review result.
+1. Give each implementation task to a separate [worker thread](../skills/wf/SKILL.md#child-threads). Each worker uses the applicable skills.
+   Any child can give a subtask to its own child thread. Return results to the immediate parent.
+2. As the top-level coordinator, integrate the changes on one branch. Run the applicable [repository checks](../skills/wf/SKILL.md#repository-checks).
+3. As the top-level coordinator, open or update one PR for the combined changes.
+4. Start a fresh reviewer thread. Follow the [review procedure](../skills/wf/SKILL.md#independent-review) for the final PR revision.
+5. Give the user the PR URL, revision, check results, and review result.
 
 Follow the [delivery steps](../skills/wf/SKILL.md#4-deliver-the-result). Monitor PR checks, merge, or deploy only if the user requests that work.
 
